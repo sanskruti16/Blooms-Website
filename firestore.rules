@@ -1,0 +1,96 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // access/{lowercase Google email}: verified member self-enrollment (first create); approval flag updated by owner only.
+    // trackers/{UID}: revision and chunkCount; chunks/{0..15}: serialized app state.
+    // trackers/{UID}/photos/{UUID}: size-limited JPEG, private to that UID.
+    // No user-supplied UID or role field can change the authenticated identity.
+    function googleUser() {
+      return request.auth != null
+        && request.auth.token.email is string
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+    function email() { return request.auth.token.email.lower(); }
+    function owner() { return googleUser() && email() == 'designwithsanskruti16@gmail.com'; }
+    function approved() {
+      return owner() || (googleUser()
+        && exists(/databases/$(database)/documents/access/$(email()))
+        && get(/databases/$(database)/documents/access/$(email())).data.approved == true);
+    }
+    function mine(uid) { return approved() && request.auth.uid == uid; }
+    function isValidAccess(d, memberEmail) {
+      return d.keys().hasAll(['email','approved','updatedAt'])
+        && d.keys().hasOnly(['email','approved','updatedAt'])
+        && d.email is string && d.email == memberEmail
+        && memberEmail == memberEmail.lower()
+        && memberEmail.matches('^[^ @/]+@[^ @/]+[.][^ @/]+$')
+        && memberEmail.size() <= 254
+        && d.approved is bool
+        && d.updatedAt is timestamp && d.updatedAt == request.time;
+    }
+    function isValidTracker(d) {
+      return d.keys().hasAll(['revision','chunkCount','updatedAt'])
+        && d.keys().hasOnly(['revision','chunkCount','updatedAt'])
+        && d.revision is int && d.revision > 0
+        && d.chunkCount is int && d.chunkCount >= 1 && d.chunkCount <= 16
+        && d.updatedAt is timestamp && d.updatedAt == request.time;
+    }
+    function isValidChunk(d, chunkId) {
+      return chunkId.matches('^([0-9]|1[0-5])$')
+        && d.keys().hasAll(['json']) && d.keys().hasOnly(['json'])
+        && d.json is string && d.json.size() > 0 && d.json.size() <= 320000;
+    }
+    function isValidPhoto(d, photoId) {
+      return photoId.matches('^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$')
+        && d.keys().hasAll(['bytes','type','createdAt'])
+        && d.keys().hasOnly(['bytes','type','createdAt'])
+        && d.type == 'image/jpeg'
+        && d.bytes is bytes && d.bytes.size() > 0 && d.bytes.size() <= 700000
+        && d.createdAt is timestamp && d.createdAt == request.time;
+    }
+    match /admin/owner {
+      // An owner-only read permission serves as a role check; no document contents required.
+      allow get: if owner();
+      allow list, write: if false;
+    }
+    match /access/{memberEmail} {
+      // Verified Google users may enroll once for their own email. Only the owner can change or revoke access.
+      allow get: if owner() || (googleUser() && memberEmail == email());
+      allow list: if owner();
+      allow create: if memberEmail != 'designwithsanskruti16@gmail.com'
+        && isValidAccess(request.resource.data, memberEmail)
+        && (owner() || (googleUser() && memberEmail == email()
+          && request.resource.data.approved == true));
+      allow update: if owner()
+        && memberEmail != 'designwithsanskruti16@gmail.com'
+        && isValidAccess(request.resource.data, memberEmail);
+      allow delete: if false;
+    }
+    match /trackers/{uid} {
+      // The owner cannot read other members' trackers within the application.
+      allow get: if mine(uid);
+      allow list, delete: if false;
+      allow create: if mine(uid) && isValidTracker(request.resource.data)
+        && request.resource.data.revision == 1;
+      allow update: if mine(uid) && isValidTracker(request.resource.data)
+        && request.resource.data.revision == resource.data.revision + 1;
+      match /chunks/{chunkId} {
+        allow get: if mine(uid);
+        allow list: if false;
+        allow create, update: if mine(uid)
+          && isValidChunk(request.resource.data, chunkId)
+          && existsAfter(/databases/$(database)/documents/trackers/$(uid));
+        allow delete: if mine(uid);
+      }
+      match /photos/{photoId} {
+        allow get: if mine(uid);
+        allow list: if false;
+        allow create: if mine(uid) && isValidPhoto(request.resource.data, photoId);
+        allow delete: if mine(uid);
+        allow update: if false;
+      }
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

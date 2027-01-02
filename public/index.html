@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f3fa">
+<title>Bloom — Life, at your own pace</title>
+<meta name="description" content="Bloom helps you find your rhythm, build meaningful habits and celebrate small wins — without the pressure of being perfect.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="./favicon.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bloom — Life, at your own pace">
+<meta property="og:description" content="Your days, goals and small wins in one intentional space.">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./garden.css">
+<link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><a class="brand" href="#overview" aria-label="Bloom overview"><span class="brand-mark"><i></i><i></i><i></i></span><span class="brand-text">bloom<span class="brand-dot">.</span><small>LIFE, AT YOUR PACE</small></span></a><button class="sidebar-toggle" id="sidebar-toggle" data-action="sidebar-toggle" aria-expanded="true" aria-controls="sidebar" title="Collapse sidebar" aria-label="Collapse sidebar"><span aria-hidden="true">‹</span></button></div>
+    <div class="nav-section">WORKSPACE</div>
+    <nav id="nav">
+      <button data-page="overview" class="nav-item active" aria-label="Overview" title="Overview"><span class="nav-icon nav-dashboard" aria-hidden="true"></span><span class="nav-label">Overview</span></button>
+      <button data-page="habits" class="nav-item" aria-label="Habit tracker" title="Habit tracker"><span class="nav-icon nav-habits" aria-hidden="true"></span><span class="nav-label">Habit tracker</span></button>
+      <button data-page="vision" class="nav-item" aria-label="Vision board" title="Vision board"><span class="nav-icon nav-vision" aria-hidden="true">✿</span><span class="nav-label">Vision board</span></button>
+      <button data-page="rituals" class="nav-item" aria-label="Routine studio" title="Routine studio"><span class="nav-icon" aria-hidden="true">✳</span><span class="nav-label">Routine studio</span></button>
+      <button data-page="journal" class="nav-item" aria-label="Daily journal" title="Daily journal"><span class="nav-icon nav-journal" aria-hidden="true">✎</span><span class="nav-label">Daily journal</span></button>
+      <button data-page="workouts" class="nav-item" aria-label="Workouts" title="Workouts"><span class="nav-icon nav-workouts" aria-hidden="true"></span><span class="nav-label">Workouts</span></button>
+      <button data-page="analytics" class="nav-item" aria-label="Analytics" title="Analytics"><span class="nav-icon nav-analytics" aria-hidden="true"></span><span class="nav-label">Analytics</span></button>
+    </nav>
+    <div class="nav-section account-title">ACCOUNT</div>
+    <nav><button data-page="profile" class="nav-item" aria-label="My profile" title="My profile"><span class="nav-icon nav-profile" aria-hidden="true"></span><span class="nav-label">My profile</span></button><button id="owner-nav" data-page="admin" class="nav-item" aria-label="Manage access" title="Manage access" hidden><span class="nav-icon nav-admin" aria-hidden="true">♙</span><span class="nav-label">Manage access</span></button></nav>
+    <div class="side-bottom">
+       <div class="side-note"><span class="sun">✿</span><strong>Your pace is enough.</strong><p>Make space for the things that matter.</p></div>
+       <button class="profile-mini" data-page="profile" aria-label="My profile" title="My profile"><span class="avatar" id="side-avatar">ME</span><span class="profile-mini-info"><strong id="side-name">My profile</strong><small>Personal workspace</small></span><span class="chevron">›</span></button>
+    </div>
+    <div class="sidebar-resizer" id="sidebar-resizer" role="separator" aria-label="Resize sidebar" aria-orientation="vertical" aria-valuemin="210" aria-valuemax="330" aria-valuenow="240" tabindex="0" title="Drag to resize sidebar"></div>
+  </aside>
+  <div class="app-body">
+    <header class="topbar">
+      <div class="top-left"><button id="menu-toggle" class="icon-btn mobile-menu" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">☰</button><span class="crumb">My workspace</span><span class="crumb-sep">/</span><strong id="crumb">Overview</strong></div>
+      <div class="top-right"><span class="sync" id="sync-status" role="status"><span></span> Connecting…</span><span class="top-date" id="top-date"></span><button type="button" id="theme-toggle" class="icon-btn theme-toggle" data-action="toggle-theme" title="Switch color theme" aria-label="Switch color theme">☀</button><div class="account-control"><button class="account-trigger" id="account-trigger" data-action="account-menu" aria-label="Account menu" aria-expanded="false" aria-controls="account-popover"><span class="mini-avatar" id="top-avatar">ME</span><span class="account-trigger-name" id="top-name">My account</span><span class="account-caret" aria-hidden="true"></span></button><div class="account-popover" id="account-popover" hidden></div></div></div>
+    </header>
+    <main id="content" tabindex="-1" aria-label="Bloom content"><div class="loading"><span class="spinner"></span> Loading your workspace…</div></main>
+    <nav class="mobile-bottom-nav" aria-label="Quick navigation">
+      <button type="button" class="mobile-tab active" data-page="overview" aria-current="page"><span class="nav-icon nav-dashboard" aria-hidden="true"></span><span>Overview</span></button>
+      <button type="button" class="mobile-tab" data-page="habits"><span class="nav-icon nav-habits" aria-hidden="true"></span><span>Habits</span></button>
+      <button type="button" class="mobile-tab" data-page="vision"><span class="nav-icon nav-vision" aria-hidden="true">✿</span><span>Vision</span></button>
+      <button type="button" class="mobile-tab" data-page="workouts"><span class="nav-icon nav-workouts" aria-hidden="true"></span><span>Workouts</span></button>
+    </nav>
+  </div>
+  <div id="overlay" class="mobile-overlay" hidden></div>
+</div>
+<dialog id="modal" aria-labelledby="modal-title" aria-describedby="modal-subtitle"><form id="modal-form"><div class="dialog-head"><div><h2 id="modal-title"></h2><p id="modal-subtitle"></p></div><button type="button" class="icon-btn" data-close aria-label="Close modal">×</button></div><div id="modal-body"></div><div class="dialog-actions"><button type="button" class="btn secondary" data-close>Cancel</button><button class="btn primary" type="submit" id="modal-submit">Save</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="noscript"><strong>Bloom needs JavaScript.</strong> Enable JavaScript in your browser to use the habit tracker.</p></noscript>
+<script type="module" src="./bootstrap.js"></script>
+</body></html>

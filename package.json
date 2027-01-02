@@ -1,0 +1,12 @@
+{
+  "name": "bloom-launch",
+  "private": true,
+  "type": "module",
+  "version": "6.0.0",
+  "scripts": {
+    "test": "node --test tests/unit.test.mjs",
+    "test:rules": "npx -y firebase-tools@latest emulators:exec --only firestore --project demo-bloom 'node --test tests/rules.test.mjs'",
+    "deploy": "npx -y firebase-tools@latest deploy --only firestore:rules,hosting --project bloom-sanskruti-2026",
+    "preview": "npx -y firebase-tools@latest emulators:start --only hosting --project bloom-sanskruti-2026"
+  }
+}
