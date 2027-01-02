@@ -159,16 +159,16 @@ function changed(message){saveState();render();const c=$('#content');clearTimeou
 window.addEventListener('beforeunload',e=>{if(dirty||saving){e.preventDefault();e.returnValue=''}});
 window.addEventListener('online',()=>{if(!loadFailed&&!conflict&&dirty)flush()});
 function nav(to){
- if(!['overview','habits','rituals','journal','workouts','analytics','vision','profile','admin'].includes(to)||(to==='admin'&&!account.owner))return;
+ if(!['overview','habits','rituals','journal','workouts','analytics','vision','profile'].includes(to))return;
  page=to;location.hash=to;closeAccountMenu();if(to!=='vision')visionFocus=false;
  const wasDrawer=$('#sidebar').classList.contains('open');closeDrawer(false);
- render();animatePage();if(wasDrawer)$('#content').focus?.({preventScroll:true});if(to==='admin')refreshMembers();window.scrollTo({top:0,behavior:reducedMotion||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
+ render();animatePage();if(wasDrawer)$('#content').focus?.({preventScroll:true}); window.scrollTo({top:0,behavior:reducedMotion||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
 }
 function setProfileUI(){
  $('#side-name').textContent=state.profile.name;$('#top-name').textContent=state.profile.name;$('#side-avatar').innerHTML=avatarHTML();$('#top-avatar').innerHTML=avatarHTML();
  $('#top-date').textContent=fmt(now,{weekday:'short',day:'numeric',month:'short'});
- const title={overview:'Overview',habits:'Habit tracker',rituals:'Routine studio',journal:'Daily journal',workouts:'Workouts',analytics:'Analytics',vision:'Vision board',profile:'My profile',admin:'Manage access'}[page];
- $('#crumb').textContent=title;$('#owner-nav').hidden=!account.owner;
+ const title={overview:'Overview',habits:'Habit tracker',rituals:'Routine studio',journal:'Daily journal',workouts:'Workouts',analytics:'Analytics',vision:'Vision board',profile:'My profile'}[page];
+ $('#crumb').textContent=title;$('#owner-nav')?.setAttribute('hidden','');
  document.querySelectorAll('.nav-item[data-page],.mobile-tab[data-page]').forEach(el=>{el.classList.toggle('active',el.dataset.page===page);if(el.dataset.page===page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')})
 }
 function pageHeader(title,sub,actions='',includeDate=false){return '<div class="page-header"><div>'+(includeDate?'<div class="date-label"><span>●</span>'+esc(dates.format(now))+'</div>':'')+'<h1>'+esc(title)+'</h1><p>'+esc(sub)+'</p></div>'+(actions?'<div class="button-group">'+actions+'</div>':'')+'</div>'}
@@ -634,8 +634,8 @@ $('#menu-toggle').addEventListener('click',()=>{
 });
 $('#overlay').addEventListener('click',()=>closeDrawer(true));
 window.addEventListener('resize',()=>{if(window.innerWidth>850)closeDrawer(false)});
-window.addEventListener('hashchange',()=>{const p=location.hash.slice(1);if(['overview','habits','rituals','journal','workouts','analytics','vision','profile','admin'].includes(p)&&p!==page){if(p==='admin'&&!account.owner)return;page=p;if(p!=='vision')visionFocus=false;render();animatePage();if(p==='admin')refreshMembers()}});
-if(['overview','habits','rituals','journal','workouts','analytics','vision','profile','admin'].includes(location.hash.slice(1)))page=location.hash.slice(1);
+window.addEventListener('hashchange',()=>{const p=location.hash.slice(1);if(['overview','habits','rituals','journal','workouts','analytics','vision','profile'].includes(p)&&p!==page){page=p;if(p!=='vision')visionFocus=false;render();animatePage()}});
+if(['overview','habits','rituals','journal','workouts','analytics','vision','profile'].includes(location.hash.slice(1)))page=location.hash.slice(1);
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){
   if(!$('#account-popover').hidden){closeAccountMenu();$('#account-trigger').focus()}
