@@ -4,6 +4,8 @@ An original personal habit-tracking web app. This package includes the standalon
 
 ## Quick start
 
+**View the website:** open the [GitHub Pages site](https://sanskruti16.github.io/Blooms-Website/) or serve the repository locally.
+
 **Interactive preview:** open `Bloom-Launch-Interactive.html` in a modern browser and select **Explore interactive demo**. The demo has six editable default habits, zero check-ins, no saved goals, workouts, visions, photos, mood, sleep or journal entries, and a neutral Guest profile. No Google account or network connection is needed. Your edits save to this browser only; Profile → Reset demo data clears this demo's entries after confirmation. It uses its own browser storage namespace and does not modify any other Bloom version or Firebase data.
 
 **Production source:** extract this ZIP. The `public/` directory is the hosted app, and `firebase.json` and `firestore.rules` define Hosting settings and access permissions. Do not upload only the standalone prototype if you want real Google sign-in or shared public availability.
