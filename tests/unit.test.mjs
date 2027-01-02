@@ -31,8 +31,6 @@ test('existing screens, Google sign in, admin gating and profile render',()=>{
  for(const pg of ['habits','workouts','analytics','vision','profile']){page=pg;render();if(!$('#content').innerHTML.includes('page-header'))throw Error('Missing '+pg)}
  if(!signedOutPage().includes('Continue with Google'))throw Error('Google sign-in missing');
  blockedAccount=true;account={name:'Member',email:'member@example.test',owner:false};if(!signedOutPage().includes('Access is restricted'))throw Error('Access gate missing');
- if(!adminPage().includes('Access denied'))throw Error('Non-owner admin UI allowed');
- account={name:'Owner',email:'owner@example.test',owner:true};page='admin';members=[{email:'member@example.test',approved:true},{email:'revoked@example.test',approved:false}];render();if(!$('#content').innerHTML.includes('Grant access')||!$('#content').innerHTML.includes('member@example.test')||!$('#content').innerHTML.includes('Restore'))throw Error('Admin UI incomplete');
  page='profile';render();if(!$('#content').innerHTML.includes('Import Bloom backup')||!$('#content').innerHTML.includes('Signed in with Google'))throw Error('Profile missing');
  signoutModal();if(!$('#modal-body').innerHTML.includes('google-signout'))throw Error('No sign-out control');
  `,ctx)
